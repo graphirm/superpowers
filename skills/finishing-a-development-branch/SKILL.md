@@ -35,7 +35,22 @@ Cannot proceed with merge/PR until tests pass.
 
 Stop. Don't proceed to Step 2.
 
-**If tests pass:** Continue to Step 2.
+**If tests pass:** Continue to Step 1.5.
+
+### Step 1.5: Review Project Context Files
+
+**After tests pass, check if project context needs updating:**
+
+1. Run `git diff --name-only $(git merge-base HEAD main)..HEAD` to see all files changed in this branch
+2. If changes are substantial (new modules, new tools, architecture changes, new dependencies):
+   - Check if `AGENTS.md` (or `CLAUDE.md`, `README.md`) exists at the repo root
+   - If it does, scan it for sections that may now be stale
+   - **Propose specific updates** — don't just say "you should update docs"
+   - Show a diff of what you'd change
+   - Ask: "Should I update AGENTS.md with these changes before we merge?"
+3. If changes are minor (bug fixes, small tweaks): skip this step
+
+**This prevents documentation drift.** The most common cause of stale project docs is completing a feature and forgetting to update the project context.
 
 ### Step 2: Determine Base Branch
 

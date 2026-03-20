@@ -17,18 +17,69 @@ Do NOT invoke any implementation skill, write any code, scaffold any project, or
 
 ## Anti-Pattern: "This Is Too Simple To Need A Design"
 
-Every project goes through this process. A todo list, a single-function utility, a config change — all of them. "Simple" projects are where unexamined assumptions cause the most wasted work. The design can be short (a few sentences for truly simple projects), but you MUST present it and get approval.
+Every project goes through this process. The *depth* adapts (see Depth Assessment below), but the *process* doesn't change. A config change gets a 3-sentence design; a multi-crate rewrite gets a comprehensive one. Both get presented and approved. Skipping the process entirely is where unexamined assumptions cause wasted work.
 
 ## Checklist
 
 You MUST create a task for each of these items and complete them in order:
 
-1. **Explore project context** — check files, docs, recent commits
+1. **Explore project context** — structured workspace scan:
+   - Check for `AGENTS.md`, `CLAUDE.md`, `README.md` — read if present
+   - Check for dependency manifests (`package.json`, `Cargo.toml`, `go.mod`, `requirements.txt`, `pom.xml`)
+   - Check for existing source directories (`src/`, `app/`, `lib/`, `crates/`)
+   - Check git state: `git log --oneline -5`, `git status --short`
+   - **Classify:** Brownfield (existing code + dependencies) or Greenfield (empty/minimal)
+   - Brownfield → your questions should reference existing code and patterns
+   - Greenfield → your questions should focus on goals, constraints, tech choices
 2. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
 3. **Propose 2-3 approaches** — with trade-offs and your recommendation
 4. **Present design** — in sections scaled to their complexity, get user approval after each section
 5. **Write design doc** — save to `docs/plans/YYYY-MM-DD-<topic>-design.md` and commit
 6. **Transition to implementation** — invoke writing-plans skill to create implementation plan
+
+## Depth Assessment
+
+Before diving into questions, assess the request on these 5 factors to calibrate how much process is needed:
+
+| Factor | Low depth | High depth |
+|--------|-----------|------------|
+| **Request clarity** | Unambiguous, specific | Vague, open-ended |
+| **Complexity** | Single file/function | Multi-component, new abstractions |
+| **Scope** | Isolated change | Cross-cutting, affects many files |
+| **Risk** | Easily reversible | Breaking changes, data loss potential |
+| **Context** | Known codebase, recent work | New codebase, unfamiliar domain |
+
+**Calibrate your output:**
+- **Low depth (most factors low):** Design can be 2-5 sentences. 1-2 clarifying questions max. Skip approaches comparison if the answer is obvious.
+- **Medium depth:** Standard process. 3-5 questions, 2-3 approaches, design with architecture + testing sections.
+- **High depth (most factors high):** Full process. Thorough questioning, multiple approaches with detailed trade-offs, comprehensive design covering architecture, data flow, error handling, migration.
+
+**The design MUST still be presented and approved** regardless of depth — but a config change gets a 3-sentence design, not a 300-word document.
+
+## Overconfidence Prevention
+
+Agents tend to skip questions and make assumptions, especially on seemingly simple requests. This leads to building the wrong thing.
+
+**Default stance: When in doubt, ask.**
+
+**Red flags — if any of these are true, you are NOT asking enough questions:**
+- You are completing a phase without having asked any clarifying questions
+- You are proceeding after receiving a vague response ("depends", "maybe", "not sure")
+- You are inferring requirements that the user hasn't stated
+- You feel confident you understand the request after reading just the first message
+- You are skipping the approaches comparison because "the answer is obvious"
+
+**Anti-patterns:**
+
+| What you're thinking | What you should do |
+|---------------------|-------------------|
+| "This is obvious, no questions needed" | Ask at least one question about scope or constraints |
+| "I can infer what they mean" | State your inference explicitly and ask if it's correct |
+| "They'd tell me if there were constraints" | Ask about constraints — users forget to mention them |
+| "Let me just start, we can adjust later" | Adjusting later costs 10x more than asking now |
+| "I've built similar things before" | This project may have different requirements |
+
+**Concrete rule:** If the user's request is more than one sentence, you should ask at least one clarifying question before proposing approaches. If it's more than a paragraph, ask at least two.
 
 ## Process Flow
 
@@ -57,7 +108,7 @@ digraph brainstorming {
 ## The Process
 
 **Understanding the idea:**
-- Check out the current project state first (files, docs, recent commits)
+- Run the structured workspace scan (Checklist item 1) — classify as brownfield or greenfield before asking questions. For brownfield projects, reference existing patterns in your questions ("I see you're using X — should the new feature follow the same pattern?"). For greenfield, focus on fundamental choices.
 - Ask questions one at a time to refine the idea
 - Prefer multiple choice questions when possible, but open-ended is fine too
 - Only one question per message - if a topic needs more exploration, break it into multiple questions
@@ -80,7 +131,14 @@ digraph brainstorming {
 **Documentation:**
 - Write the validated design to `docs/plans/YYYY-MM-DD-<topic>-design.md`
 - Use elements-of-style:writing-clearly-and-concisely skill if available
+- **Include a "Decisions" section** in the design doc recording:
+  - What approaches were considered (from step 3)
+  - Which was chosen and why
+  - What the user said at key decision points (paraphrased, not verbatim)
+  - Any constraints or trade-offs that influenced the choice
 - Commit the design document to git
+
+This creates a lightweight audit trail of *why* decisions were made, queryable by anyone reading `docs/plans/`. Unlike per-interaction logging, this captures only the high-value decision moments.
 
 **Implementation:**
 - Invoke the writing-plans skill to create a detailed implementation plan

@@ -17,6 +17,16 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 
 **Save plans to:** `docs/plans/YYYY-MM-DD-<feature-name>.md`
 
+## Plan Depth
+
+Scale the plan to the problem:
+
+- **Simple (1-3 tasks expected):** Inline steps, no separate task structure. Can be a flat checklist.
+- **Medium (4-10 tasks):** Standard task structure with files/steps/commands per task.
+- **Complex (10+ tasks):** Full task structure plus phase grouping, dependency notes, and a critical path summary.
+
+The bite-sized task granularity below always applies — depth changes the *number* of tasks and the *detail per task*, not the fundamental unit size.
+
 ## Bite-Sized Task Granularity
 
 **Each step is one action (2-5 minutes):**
@@ -40,6 +50,8 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 **Architecture:** [2-3 sentences about approach]
 
 **Tech Stack:** [Key technologies/libraries]
+
+**Key decisions:** [1-3 bullets: what was chosen over what, and why — reference design doc if exists]
 
 ---
 ```
@@ -86,6 +98,12 @@ git add tests/path/test.py src/path/file.py
 git commit -m "feat: add specific feature"
 ```
 ````
+
+## Risk and Environment
+
+- **Document blockers and risks** upfront in the plan header (before tasks)
+- **Never auto-create .env files** — assume they exist, reference `.env.example` if present
+- **List success criteria** in the plan header — define "done" for the overall feature
 
 ## Remember
 - Exact file paths always

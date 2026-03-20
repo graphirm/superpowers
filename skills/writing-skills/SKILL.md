@@ -81,6 +81,13 @@ skills/
 
 **Flat namespace** - all skills in one searchable namespace
 
+**Cross-platform portability (Cursor + OpenCode):**
+- Cursor discovers skills at `~/.cursor/skills/superpowers/skills/*/SKILL.md`
+- OpenCode discovers skills at `~/.agents/skills/*/SKILL.md`
+- Maintain a symlink: `~/.agents/skills/<name>` → `~/.cursor/skills/superpowers/skills/<name>/`
+- After creating a new skill, add its symlink: `ln -s ~/.cursor/skills/superpowers/skills/<name>/ ~/.agents/skills/<name>`
+- Skill directory names must be lowercase-alphanumeric-hyphens-only (OpenCode requirement)
+
 **Separate files for:**
 1. **Heavy reference** (100+ lines) - API docs, comprehensive syntax
 2. **Reusable tools** - Scripts, utilities, templates
